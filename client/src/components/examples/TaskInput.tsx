@@ -1,8 +1,8 @@
 import { TaskInput } from "../TaskInput";
 
 export default function TaskInputExample() {
-  const handleAddTask = (title: string) => {
-    console.log("Add task:", title);
+  const handleAddTask = (title: string, dueDate?: string) => {
+    console.log("Add task:", title, "Due date:", dueDate);
   };
 
   return (

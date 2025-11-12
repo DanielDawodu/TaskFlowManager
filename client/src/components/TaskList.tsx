@@ -6,13 +6,14 @@ import type { Task } from "@shared/schema";
 type TaskListProps = {
   tasks: Task[];
   onToggle: (id: string) => void;
-  onEdit: (id: string, newTitle: string) => void;
+  onEdit: (id: string, updates: Partial<Task>) => void;
   onDelete: (id: string) => void;
+  onUpdateTimer: (id: string, timeSpent: number) => void;
 };
 
 // List of tasks with empty state
 // Shows all tasks or empty state message
-export function TaskList({ tasks, onToggle, onEdit, onDelete }: TaskListProps) {
+export function TaskList({ tasks, onToggle, onEdit, onDelete, onUpdateTimer }: TaskListProps) {
   // Empty state when no tasks
   if (tasks.length === 0) {
     return (
@@ -26,7 +27,7 @@ export function TaskList({ tasks, onToggle, onEdit, onDelete }: TaskListProps) {
   }
 
   return (
-    <div className="space-y-2" data-testid="task-list">
+    <div className="space-y-3" data-testid="task-list">
       {tasks.map((task) => (
         <TaskItem
           key={task.id}
@@ -34,6 +35,7 @@ export function TaskList({ tasks, onToggle, onEdit, onDelete }: TaskListProps) {
           onToggle={onToggle}
           onEdit={onEdit}
           onDelete={onDelete}
+          onUpdateTimer={onUpdateTimer}
         />
       ))}
     </div>

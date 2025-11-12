@@ -33,7 +33,11 @@ export class MemStorage implements IStorage {
     const task: Task = { 
       id, 
       title: insertTask.title,
-      completed: insertTask.completed ?? false
+      completed: insertTask.completed ?? false,
+      percentage: insertTask.percentage ?? 0,
+      timeSpent: insertTask.timeSpent ?? 0,
+      createdAt: new Date().toISOString(),
+      dueDate: insertTask.dueDate || null,
     };
     this.tasks.set(id, task);
     return task;
