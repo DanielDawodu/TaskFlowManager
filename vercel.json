@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "vite.config.*", "use": "@vercel/static-build", "config": { "distDir": "dist" } },
+    { "src": "api/server.ts", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/server.ts" },
+    { "src": "/(.*)", "dest": "/" }
+  ]
+}
